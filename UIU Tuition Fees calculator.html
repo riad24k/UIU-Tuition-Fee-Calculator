@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuition Fee calculator</title>
+  <!-- Embedded SVG Logo for Browser Tab Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f37021'/%3E%3Crect x='24' y='28' width='52' height='58' rx='8' fill='%23ffffff'/%3E%3Crect x='31' y='35' width='38' height='14' rx='3' fill='%23f37021'/%3E%3Ccircle cx='37' cy='60' r='4' fill='%23f37021'/%3E%3Ccircle cx='50' cy='60' r='4' fill='%23f37021'/%3E%3Ccircle cx='63' cy='60' r='4' fill='%23f37021'/%3E%3Ccircle cx='37' cy='73' r='4' fill='%23f37021'/%3E%3Ccircle cx='50' cy='73' r='4' fill='%23f37021'/%3E%3Ccircle cx='63' cy='73' r='4' fill='%23f37021'/%3E%3Cpath d='M50 8 L82 22 L50 36 L18 22 Z' fill='%23ffffff' stroke='%23f37021' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fff5eb 0%, #f3f4f6 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid #f0e4d7;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #f37021 0%, #d95b0e 100%);
+      color: #fff;
+      padding: 24px 22px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .body {
+      padding: 24px 22px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: #f37021;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      background: #f37021;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #d95b0e;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .result {
+      margin-top: 22px;
+      display: none;
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 18px;
+    }
+
+    .total-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .total-box span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #9a3412;
+    }
+
+    .total-box strong {
+      font-size: 1.25rem;
+      color: #c2410c;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 4px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.93rem;
+      color: #374151;
+    }
+
+    .row:last-of-type {
+      border-bottom: none;
+    }
+
+    .row .amt {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .discount .amt {
+      color: #16a34a;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e5e7eb;
+      margin: 10px 0;
+    }
+
+    .note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="logo-wrap">
+        <svg width="46" height="46" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="28" width="60" height="62" rx="10" fill="#f37021"/>
+          <rect x="28" y="36" width="44" height="16" rx="4" fill="#ffffff"/>
+          <circle cx="36" cy="64" r="4.5" fill="#ffffff"/>
+          <circle cx="50" cy="64" r="4.5" fill="#ffffff"/>
+          <circle cx="64" cy="64" r="4.5" fill="#ffffff"/>
+          <circle cx="36" cy="78" r="4.5" fill="#ffffff"/>
+          <circle cx="50" cy="78" r="4.5" fill="#ffffff"/>
+          <circle cx="64" cy="78" r="4.5" fill="#ffffff"/>
+          <path d="M50 6 L88 22 L50 38 L12 22 Z" fill="#f37021" stroke="#ffffff" stroke-width="3"/>
+          <path d="M80 25 V40" stroke="#f37021" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="80" cy="42" r="3" fill="#f37021"/>
+        </svg>
+      </div>
+      <h1>Tuition Fee calculator</h1>
+      <p>Per Credit: 6,500 BDT | Extra Fee: 6,500 BDT</p>
+    </div>
+
+    <div class="body">
+      <div class="field">
+        <label for="credit">Enter Your Total Credits:</label>
+        <input type="number" id="credit" placeholder="e.g., 11 or 12" min="1" step="0.5" />
+      </div>
+
+      <div class="field">
+        <label for="waiver">Waiver / Scholarship:</label>
+        <select id="waiver">
+          <option value="0">No Waiver (0%)</option>
+          <option value="25">25% Waiver</option>
+          <option value="50">50% Waiver</option>
+          <option value="100">100% Waiver</option>
+        </select>
+      </div>
+
+      <button onclick="calculateFees()">Calculate Fees</button>
+
+      <div class="result" id="resultBox">
+        <div class="row">
+          <span>Tuition Fee (Before Waiver)</span>
+          <span class="amt" id="tuitionVal">0 BDT</span>
+        </div>
+        <div class="row discount" id="waiverRow">
+          <span id="waiverLabel">Waiver Discount (0%)</span>
+          <span class="amt" id="waiverVal">- 0 BDT</span>
+        </div>
+        <div class="row">
+          <span>Trimester Registration Fee</span>
+          <span class="amt">6,500 BDT</span>
+        </div>
+
+        <div class="total-box" style="margin-top: 12px;">
+          <span>Net Payable Amount</span>
+          <strong id="totalVal">0 BDT</strong>
+        </div>
+
+        <div class="row">
+          <span>At Course Registration</span>
+          <span class="amt" id="regVal">20,000 BDT</span>
+        </div>
+        <div class="row">
+          <span>1st Installment (40% of remaining)</span>
+          <span class="amt" id="firstVal">0 BDT</span>
+        </div>
+        <div class="row">
+          <span>2nd Installment (30% of remaining)</span>
+          <span class="amt" id="secondVal">0 BDT</span>
+        </div>
+        <div class="row">
+          <span>3rd Installment (30% of remaining)</span>
+          <span class="amt" id="thirdVal">0 BDT</span>
+        </div>
+
+        <p class="note">Waiver applies only to tuition fee • Registration fee (6,500 BDT) is fixed</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function formatBDT(num) {
+      return Math.round(num).toLocaleString('en-US') + ' BDT';
+    }
+
+    function calculateFees() {
+      const cre = parseFloat(document.getElementById('credit').value);
+      const waiverPercent = parseFloat(document.getElementById('waiver').value);
+
+      if (isNaN(cre) || cre <= 0) {
+        alert('Please enter a valid number of credits!');
+        return;
+      }
+
+      const perCredit = 6500;
+      const regFee = 6500;
+      const atRegPayment = 20000;
+
+      const tuitionBefore = cre * perCredit;
+      const discount = tuitionBefore * (waiverPercent / 100);
+      const tuitionAfter = tuitionBefore - discount;
+      const total = tuitionAfter + regFee;
+
+      const remaining = total - atRegPayment;
+      let regPayment = atRegPayment;
+      let first = 0, second = 0, third = 0;
+
+      if (remaining > 0) {
+        first = Math.round(remaining * 0.4);
+        second = Math.round((remaining - first) / 2);
+        third = remaining - (first + second);
+      } else {
+        regPayment = total;
+      }
+
+      document.getElementById('tuitionVal').textContent = formatBDT(tuitionBefore);
+      document.getElementById('waiverLabel').textContent = `Waiver Discount (${waiverPercent}%)`;
+      document.getElementById('waiverVal').textContent = `- ${formatBDT(discount)}`;
+      document.getElementById('totalVal').textContent = formatBDT(total);
+      document.getElementById('regVal').textContent = formatBDT(regPayment);
+      document.getElementById('firstVal').textContent = formatBDT(first);
+      document.getElementById('secondVal').textContent = formatBDT(second);
+      document.getElementById('thirdVal').textContent = formatBDT(third);
+
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
